@@ -82,7 +82,25 @@ In Claude Code:
 /plugin install code-map@code-contractor
 ```
 
-To get a new version: `/plugin marketplace update code-contractor` (or turn on auto-update for the marketplace under `/plugin` → Marketplaces).
+Then turn on auto-update: `/plugin` → Marketplaces → `code-contractor` → Enable auto-update. Claude Code leaves auto-update off for marketplaces other than Anthropic's, so without it you get a new version only when you run `/plugin marketplace update code-contractor`.
+
+#### For an organization
+
+To keep the plugin up to date for everyone, whatever their own settings, put this in your Claude Code managed settings: in Claude for Teams or Enterprise, **Organization settings → Claude Code → Managed settings** on claude.ai; on a machine, `/Library/Application Support/ClaudeCode/managed-settings.json` (macOS), `/etc/claude-code/managed-settings.json` (Linux) or `C:\Program Files\ClaudeCode\managed-settings.json` (Windows).
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "code-contractor": {
+      "source": { "source": "github", "repo": "rooms-dev/code-map-app" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": { "code-map@code-contractor": true }
+}
+```
+
+Claude Code then adds the marketplace and installs the plugin when each person next starts a session, and nobody can turn auto-update off under `/plugin`. If you set `DISABLE_AUTOUPDATER=1` or `DISABLE_UPDATES=1`, plugins stop updating too; add `FORCE_AUTOUPDATE_PLUGINS=1` to the same `env` to keep them updating.
 
 ### Usage
 
