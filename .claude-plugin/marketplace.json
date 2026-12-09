@@ -20,8 +20,8 @@
       ],
       "source": {
         "source": "archive",
-        "url": "https://github.com/rooms-dev/code-map-app/releases/download/v0.1.38-develop/code-map-plugin.zip",
-        "sha256": "d1cf6bcf664e0fd21cd4c2366ff9c0904f6c725b9be4fae6ca2fcea10c482da0"
+        "url": "https://github.com/rooms-dev/code-map-app/releases/download/v0.1.39-develop/code-map-plugin.zip",
+        "sha256": "4295f4ae423a75a51da3a90b5d063e55313ecba4f6738ab45bd260415064cd4f"
       }
     }
   ]
